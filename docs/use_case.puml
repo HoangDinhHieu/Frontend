@@ -1,0 +1,162 @@
+' =====================================================================
+' BỘ 4 BIỂU ĐỒ USE CASE — HỆ THỐNG GIÁM SÁT LỚP HỌC AI (FRONTEND)
+' Copy từng khối @startuml ... @enduml dán vào:
+'   https://www.plantuml.com/plantuml/uml/
+' để xem và tải về ảnh PNG / SVG.
+' =====================================================================
+
+
+' ---------------------------------------------------------------------
+' 1. BIỂU ĐỒ USE CASE TỔNG QUÁT
+' ---------------------------------------------------------------------
+@startuml UC_TongQuat
+left to right direction
+skinparam packageStyle rectangle
+skinparam nodesep 12
+skinparam ranksep 50
+skinparam shadowing false
+
+actor "Giảng viên" as GV
+
+rectangle "Hệ thống Giám sát Hành vi & Tập trung Lớp học (Web)" {
+  together {
+    usecase "UC03: Tạo / Bắt đầu /\nKết thúc buổi học" as UC03
+    usecase "UC06: Bật/Tắt chế độ\nThảo luận nhóm" as UC06
+    usecase "UC09: Xem Dashboard\nAttention Score & Biểu đồ" as UC09
+    usecase "UC10: Xem lịch sử buổi học\n& Lọc sự kiện" as UC10
+    usecase "UC11: Xuất báo cáo\nPDF / Excel" as UC11
+  }
+
+  together {
+    usecase "UC04: Xem trực tiếp\nLive View" as UC04
+    usecase "UC05: Nhận cảnh báo Real-time\n& Ảnh làm mờ mặt" as UC05
+    usecase "UC01: Đăng nhập /\nĐăng xuất" as UC01
+    usecase "UC07: Vẽ vùng\ngiám sát ROI" as UC07
+    usecase "UC08: Cài đặt ngưỡng AI\n(EAR, góc, thời gian)" as UC08
+    usecase "UC02: Quản lý phòng học\n& Camera" as UC02
+  }
+}
+
+actor "AI Worker" as AI <<System>>
+actor "Quản trị viên\n(Admin)" as AD
+
+' Giảng viên ở bên trái
+GV --> UC01
+GV --> UC03
+GV --> UC04
+GV --> UC05
+GV --> UC06
+GV --> UC07
+GV --> UC08
+GV --> UC09
+GV --> UC10
+GV --> UC11
+
+' AI Worker và Admin ở bên phải (viết ngược <-- để đẩy sang phải)
+UC04 <-- AI : stream video
+UC05 <-- AI : push WebSocket
+
+UC01 <-- AD
+UC02 <-- AD
+UC07 <-- AD
+UC08 <-- AD
+@enduml
+
+
+' ---------------------------------------------------------------------
+' 2. PHÂN RÃ NHÓM QUẢN LÝ & CẤU HÌNH
+' ---------------------------------------------------------------------
+@startuml UC_QuanLy_CauHinh
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Quản trị viên\n(Admin)" as AD
+actor "Giảng viên" as GV
+
+rectangle "Phân hệ Quản lý & Cấu hình" {
+  usecase "UC02: Quản lý phòng học\n& Camera" as UC02
+  usecase "Thêm / Sửa / Xóa phòng" as UC02a
+  usecase "Cấu hình nguồn RTSP / Webcam" as UC02b
+
+  usecase "UC07: Vẽ vùng giám sát ROI" as UC07
+  usecase "Lấy ảnh nền từ Camera" as UC07a
+  usecase "Chấm đa giác & Lưu ROI" as UC07b
+
+  usecase "UC08: Cài đặt ngưỡng AI\n(EAR, Yaw, Pitch, Roll, thời gian)" as UC08
+}
+
+AD --> UC02
+AD --> UC07
+AD --> UC08
+GV --> UC07
+GV --> UC08
+
+UC02 ..> UC02a : <<include>>
+UC02 ..> UC02b : <<include>>
+UC07 ..> UC07a : <<include>>
+UC07 ..> UC07b : <<include>>
+@enduml
+
+
+' ---------------------------------------------------------------------
+' 3. PHÂN RÃ NHÓM GIÁM SÁT TRỰC TIẾP (LIVE VIEW)
+' ---------------------------------------------------------------------
+@startuml UC_GiamSat_Live
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Giảng viên" as GV
+actor "AI Worker" as AI <<System>>
+
+rectangle "Phân hệ Giám sát Real-time" {
+  usecase "UC03: Tạo / Bắt đầu /\nKết thúc buổi học" as UC03
+  usecase "UC04: Xem trực tiếp Live View" as UC04
+  usecase "UC05: Nhận cảnh báo Real-time" as UC05
+  usecase "Xem ảnh chụp đã làm mờ mặt" as UC05a
+  usecase "Lọc cảnh báo theo loại hành vi" as UC05b
+  usecase "UC06: Bật/Tắt chế độ\nThảo luận nhóm" as UC06
+}
+
+GV --> UC03
+GV --> UC04
+GV --> UC06
+
+UC05 ..> UC04 : <<extend>>
+UC05a ..> UC05 : <<extend>>
+UC05b ..> UC05 : <<extend>>
+UC06 ..> UC04 : <<extend>>
+
+UC04 <-- AI : stream video + box
+UC05 <-- AI : push WebSocket
+@enduml
+
+
+' ---------------------------------------------------------------------
+' 4. PHÂN RÃ NHÓM THỐNG KÊ & BÁO CÁO
+' ---------------------------------------------------------------------
+@startuml UC_ThongKe_BaoCao
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Giảng viên" as GV
+
+rectangle "Phân hệ Thống kê & Báo cáo" {
+  usecase "UC09: Xem Dashboard\nAttention Score" as UC09
+  usecase "Biểu đồ đường theo phút" as UC09a
+  usecase "Biểu đồ tròn tỷ lệ 3 hành vi" as UC09b
+
+  usecase "UC10: Xem lịch sử buổi học" as UC10
+  usecase "Lọc theo môn / ngày / hành vi" as UC10a
+
+  usecase "UC11: Xuất báo cáo PDF / Excel" as UC11
+}
+
+GV --> UC09
+GV --> UC10
+
+UC09 ..> UC09a : <<include>>
+UC09 ..> UC09b : <<include>>
+UC10a ..> UC10 : <<extend>>
+UC11 ..> UC09 : <<extend>>
+UC11 ..> UC10 : <<extend>>
+@enduml

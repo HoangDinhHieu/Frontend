@@ -299,7 +299,7 @@ export default function LiveViewPage({ token, user }: { token: string; user: Use
         </Form>
       </Modal>
 
-      <Modal open={!!previewUrl} footer={null} title="Ảnh minh chứng (đã làm mờ mặt)" onCancel={() => setPreviewUrl(null)}>
+      <Modal open={!!previewUrl} footer={null} title="Ảnh minh chứng sự kiện" onCancel={() => setPreviewUrl(null)}>
         {previewUrl && <Image src={previewUrl} width="100%" />}
       </Modal>
     </Space>

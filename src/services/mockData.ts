@@ -1,16 +1,15 @@
 import { AISettings, BehaviorEvent, Room, SessionAnalytics, StudySession } from "../types";
 
-// Ảnh SVG minh họa snapshot đã làm mờ vùng mặt (dùng khi chạy Mock Mode)
+// Ảnh SVG minh họa snapshot sự kiện (dùng khi chạy Mock Mode)
 export const MOCK_BLURRED_SNAPSHOT =
   "data:image/svg+xml;utf8," +
   encodeURIComponent(`
 <svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240">
   <rect width="320" height="240" fill="#1f2937"/>
   <rect x="70" y="95" width="180" height="130" rx="20" fill="#374151"/>
-  <circle cx="160" cy="75" r="42" fill="#9ca3af" opacity="0.6"/>
-  <rect x="122" y="42" width="76" height="62" rx="14" fill="#6b7280" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 3"/>
-  <text x="160" y="77" fill="#fff" font-size="12" font-family="sans-serif" text-anchor="middle">ĐÃ LÀM MỜ MẶT</text>
-  <text x="160" y="218" fill="#d1d5db" font-size="11" font-family="sans-serif" text-anchor="middle">Ảnh minh chứng ẩn danh (Privacy-by-Design)</text>
+  <circle cx="160" cy="75" r="42" fill="#9ca3af" opacity="0.7"/>
+  <rect x="108" y="24" width="104" height="196" rx="8" fill="none" stroke="#ef4444" stroke-width="2"/>
+  <text x="160" y="212" fill="#d1d5db" font-size="11" font-family="sans-serif" text-anchor="middle">Ảnh cắt minh chứng (Mock)</text>
 </svg>`);
 
 export const initialRooms: Room[] = [
