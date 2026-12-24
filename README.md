@@ -8,6 +8,7 @@ Giao diện web cho **Hệ thống giám sát hành vi & mức độ tập trung
 3. **Dashboard thống kê (`/dashboard`)**: Hiển thị **Attention Score** theo trọng số (`1.0` ngủ gật, `0.7` nói chuyện, `0.5` mất tập trung), biểu đồ đường theo thời gian, biểu đồ tròn tỷ lệ 3 hành vi, nút xuất báo cáo PDF/Excel.
 4. **Lịch sử & Báo cáo (`/history`)**: Tìm kiếm/lọc buổi học theo môn & ngày, lọc sự kiện, xem lại ảnh minh chứng, xuất PDF/Excel.
 5. **Cấu hình & ROI (`/settings`)**: Cài đặt ngưỡng AI (`EAR`, `Yaw`, `Pitch`, `Roll`, thời gian `5s / 4s / 4s`), vẽ vùng giám sát ROI bằng chuột, quản lý phòng học & camera (Admin).
+<img width="1453" height="921" alt="image" src="https://github.com/user-attachments/assets/fe594abd-c720-4007-b25c-ab7e45846216" />
 
 ## Cách chạy trên máy
 Yêu cầu đã cài **Node.js** (v18+).
